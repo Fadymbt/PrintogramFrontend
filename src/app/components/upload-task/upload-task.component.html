@@ -1,0 +1,32 @@
+<div class="container upload-section-container">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="d-flex justify-content-center">
+        <h5>{{ file.name }}</h5>
+      </div>
+
+      <div class="container">
+        <div class="row d-flex justify-content-center">
+          <progress class="progress-bar" [value]="percentage" max="100"></progress>
+        </div>
+        <div class="row d-flex justify-content-center percentage-div">
+          {{ percentage | number: "1.2-2" }}%
+        </div>
+        <div class="row d-flex justify-content-center bytes-div">
+          {{ bytesTransferred * (1 / 1000000) | number: "1.2-2" }} MB of
+          {{ totalBytes * (1 / 1000000) | number: "1.2-2" }} MB
+        </div>
+        <div *ngIf="error" class="row d-flex justify-content-center text-danger">
+          {{ error }}
+        </div>
+        <div class="row d-flex justify-content-center">
+          <div class="col-sm-2">
+            <button class="btn btn-danger" (click)="cancel()">
+              {{ error ? "Dismiss" : "Cancel" }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
