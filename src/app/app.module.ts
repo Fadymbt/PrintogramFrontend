@@ -1,14 +1,16 @@
-import { NgModule } from '@angular/core';
+import {
+  NgModule,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import {
+  HTTP_INTERCEPTORS,
+  provideHttpClient,
+  withInterceptorsFromDi,
+} from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { FileUploadModule } from 'ng2-file-upload';
-import { AngularFireModule } from '@angular/fire';
-import { AngularFireStorageModule } from '@angular/fire/storage';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 
 import { JwtInterceptor } from './helpers/jwt-interceptor';
@@ -23,7 +25,6 @@ import { RegisterComponent } from './components/authentication/register/register
 import { UserProfileComponent } from './components/user-profile/user-profile.component';
 import { ViewUsersComponent } from './components/view-users/view-users.component';
 import { ChangePasswordComponent } from './components/authentication/change-password/change-password.component';
-import { environment } from 'src/environments/environment';
 import { DropzoneDirective } from './directives/dropzone.directive';
 import { UploaderComponent } from './components/uploader/uploader.component';
 import { UploadTaskComponent } from './components/upload-task/upload-task.component';
@@ -80,18 +81,11 @@ import { ViewPrintersDeleteComponent } from './components/view-printers-delete/v
     ViewPrintersAddComponent,
     ViewPrintersDeleteComponent,
   ],
-  entryComponents: [FilesDialogComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    NgbModule,
-    HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
-    FileUploadModule,
-    AngularFireModule.initializeApp(environment.firebase),
-    AngularFireStorageModule,
-    BrowserAnimationsModule,
     MatDialogModule,
     MatButtonModule,
     ScrollingModule,
@@ -99,6 +93,8 @@ import { ViewPrintersDeleteComponent } from './components/view-printers-delete/v
     MatMenuModule,
   ],
   providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideHttpClient(withInterceptorsFromDi()),
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
   ],

@@ -20,8 +20,8 @@
   <h2>You don't have any posts</h2>
 </div>
 
-<cdk-virtual-scroll-viewport itemSize="50" class="example-viewport">
-  <div class="container" *cdkVirtualFor="let status of statuses">
+<div class="example-viewport">
+  <div class="container" *ngFor="let status of statuses">
     <div class="status-container">
       <div class="row">
         <div class="col-md-12">
@@ -67,13 +67,13 @@
               <div *ngIf="status.file_id">
                 <button
                   [disabled]="previewModelLoading"
-                  class="btn btn-dark btn-block preview-button"
+                  class="btn btn-dark w-100 preview-button"
                   (click)="previewModel(status.file_id)"
                 >
                   <div [innerHTML]="showPreviewButtonText()"></div>
                 </button>
               </div>
-                <button class="btn btn-dark btn-block remove-file-button" (click)="deleteStatus(status._id)">
+                <button class="btn btn-dark w-100 remove-file-button" (click)="deleteStatus(status._id)">
                   <i class="fa fa-trash"></i>
                   <span> Remove </span>
                 </button>
@@ -90,4 +90,4 @@
     <br />
   </div>
   <br />
-</cdk-virtual-scroll-viewport>
+</div>

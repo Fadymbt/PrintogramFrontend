@@ -20,30 +20,20 @@
         <h4>{{ user.first_name }} {{ user.last_name }}</h4>
       </div>
 
-      <div *ngIf="percentage | async as pct">
+      <div *ngIf="percentage !== null">
         <div class="container">
           <div class="row d-flex justify-content-center">
-            <progress class="progress-bar" [value]="pct" max="100"></progress>
+            <progress class="progress-bar" [value]="percentage" max="100"></progress>
           </div>
           <div class="row d-flex justify-content-center percentage-div">
-            {{ pct | number: "1.2-2" }}%
+            {{ percentage | number: "1.2-2" }}%
           </div>
         </div>
       </div>
-      <div
-        class="d-flex justify-content-center"
-        *ngIf="snapshot | async as snap"
-      >
-        <div class="container">
-          <div class="row d-flex justify-content-center bytes-div">
-            {{ snap.bytesTransferred * (1 / 1000) | number: "1.2-2" }} KB of
-            {{ snap.totalBytes * (1 / 1000) | number: "1.2-2" }} KB
-          </div>
-        </div>
-      </div>
+      <div *ngIf="cannotUpload" class="text-danger text-center">{{ cannotUpload }}</div>
 
       <div class="bottom-profile">
-        <div class="pull-left">
+        <div class="float-start">
           <div class="user-tag">
             <span>Username:</span>
           </div>

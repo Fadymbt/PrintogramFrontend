@@ -1,8 +1,11 @@
-import { Component, OnInit, Input } from '@angular/core';
-import { User } from 'src/app/models/user';
-import { PrinterService } from 'src/app/service/printer.service';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { User } from '../../models/user';
+import { PrinterService } from '../../service/printer.service';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-view-users-access',
   templateUrl: './view-users-access.component.html',
   styleUrls: ['./view-users-access.component.css']

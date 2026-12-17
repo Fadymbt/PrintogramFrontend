@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { User } from 'src/app/models/user';
-import { UserService } from 'src/app/service/user.service';
+import { User } from '../../../models/user';
+import { UserService } from '../../../service/user.service';
 import {
   FormBuilder,
   FormControl,
@@ -12,6 +12,9 @@ import { AddUserDialogComponent } from '../../dialogs/add-user-dialog/add-user-d
 import { MatDialogRef } from '@angular/material/dialog';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-register',
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css'],

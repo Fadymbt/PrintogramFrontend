@@ -1,12 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { User } from 'src/app/models/user';
-import { AuthenticationService } from 'src/app/service/authentication-service.service';
-import { UserService } from 'src/app/service/user.service';
+import { User } from '../../models/user';
+import { AuthenticationService } from '../../service/authentication-service.service';
+import { UserService } from '../../service/user.service';
 import { AddUserDialogComponent } from '../dialogs/add-user-dialog/add-user-dialog.component';
 import { ViewUsersDeleteComponent } from '../view-users-delete/view-users-delete.component';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-view-users',
   templateUrl: './view-users.component.html',
   styleUrls: ['./view-users.component.css'],
@@ -66,7 +69,7 @@ export class ViewUsersComponent implements OnInit {
   }
 
   getUserProfilePicSrc(user: User) {
-    let defaultPic = '../../../assets/images/default.jpeg';
+    let defaultPic = '/assets/images/default.jpeg';
     if (user.profile_picture !== undefined) {
       return user.profile_picture;
     }

@@ -1,10 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import { AuthenticationService } from 'src/app/service/authentication-service.service';
-import { User } from 'src/app/models/user';
+import { AuthenticationService } from '../../service/authentication-service.service';
+import { User } from '../../models/user';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-nav-bar',
   templateUrl: './nav-bar.component.html',
   styleUrls: ['./nav-bar.component.css'],
@@ -14,7 +17,7 @@ export class NavBarComponent implements OnInit {
   LoginStatus$: Observable<boolean>;
   AdminStatus$: Observable<boolean>;
   isNavbarCollapsed: boolean = true;
-  userProfilePicSrc: string = '../../../assets/images/default.jpeg';
+  userProfilePicSrc: string = '/assets/images/default.jpeg';
 
   constructor(
     private router: Router,
@@ -37,7 +40,7 @@ export class NavBarComponent implements OnInit {
     );
     this.userProfilePicSrc = this.user.profile_picture;
     if (this.user.profile_picture === undefined) {
-      this.userProfilePicSrc = '../../../assets/images/default.jpeg';
+      this.userProfilePicSrc = '/assets/images/default.jpeg';
     }
   }
 

@@ -1,16 +1,11 @@
-import {
-  Component,
-  OnInit,
-  Input,
-  ViewChild,
-  ElementRef,
-  Output,
-  EventEmitter,
-} from '@angular/core';
-import { User } from 'src/app/models/user';
-import { UserService } from 'src/app/service/user.service';
+import { Component, OnInit, Input, ViewChild, ElementRef, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { User } from '../../models/user';
+import { UserService } from '../../service/user.service';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-view-users-info',
   templateUrl: './view-users-info.component.html',
   styleUrls: ['./view-users-info.component.css'],

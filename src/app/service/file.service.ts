@@ -1,34 +1,21 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-import { environment } from 'src/environments/environment';
-import { AuthenticationService } from './authentication-service.service';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class FileService {
-  constructor(
-    private http: HttpClient,
-    private authenticationService: AuthenticationService
-  ) {}
+  constructor(private http: HttpClient) {}
 
-  saveDownloadURL(original_name: any, file_name: any, download_url: any) {
-    const _id = this.authenticationService.getUserID();
-    return this.http.post(`${environment.base_url}/file/saveDownloadURL`, {
-      _id,
-      file_name,
-      original_name,
-      download_url,
+  // Sends a G-code file to the backend, which stores it and records it for the logged-in user.
+  // `observe: 'events'` lets the caller show upload progress.
+  uploadFile(file: File) {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post(`${environment.base_url}/file/upload`, formData, {
+      reportProgress: true,
+      observe: 'events',
     });
-  }
-
-  downloadFile(file_name: String) {
-    return this.http.post(
-      `${environment.base_url}/file/downloadFile`,
-      { file_name },
-      {
-        responseType: 'blob',
-      }
-    );
   }
 
   deleteFile(file: any) {

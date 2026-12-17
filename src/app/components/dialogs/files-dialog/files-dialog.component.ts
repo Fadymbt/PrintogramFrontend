@@ -1,8 +1,11 @@
-import { Component, OnInit } from '@angular/core';
-import { AuthenticationService } from 'src/app/service/authentication-service.service';
-import { FileService } from 'src/app/service/file.service';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { AuthenticationService } from '../../../service/authentication-service.service';
+import { FileService } from '../../../service/file.service';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-files-dialog',
   templateUrl: './files-dialog.component.html',
   styleUrls: ['./files-dialog.component.css'],

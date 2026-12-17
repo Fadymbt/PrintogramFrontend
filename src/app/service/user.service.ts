@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-import { environment } from 'src/environments/environment';
+import { environment } from '../../environments/environment';
 import { User } from '../models/user';
 
 @Injectable({ providedIn: 'root' })
@@ -22,11 +22,14 @@ export class UserService {
     });
   }
 
-  updateUserProfilePicture(profile_picture: any) {
-    return this.http.put(
+  // Uploads a new profile picture; the backend answers with its URL
+  updateUserProfilePicture(picture: File) {
+    const formData = new FormData();
+    formData.append('picture', picture);
+    return this.http.put<{ profile_picture: string }>(
       `${environment.base_url}/user/updateUserProfilePicture`,
-      { profile_picture: profile_picture },
-      { responseType: 'json' }
+      formData,
+      { reportProgress: true, observe: 'events' }
     );
   }
 
