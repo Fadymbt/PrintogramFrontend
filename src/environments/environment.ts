@@ -1,6 +1,5 @@
-// The backend is always reached through the same origin:
-// - `ng serve` forwards /api and /uploads to the backend (see proxy.conf.json)
-// - in Docker, nginx does the same (see nginx.conf)
+// Address of the backend API. The frontend calls it directly (the backend allows this with CORS).
+// The Docker build replaces it with the API_URL build argument (see Dockerfile).
 export const environment = {
-  base_url: '/api',
+  base_url: 'http://localhost:3000',
 };

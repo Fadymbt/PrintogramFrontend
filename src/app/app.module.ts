@@ -18,6 +18,7 @@ import { ErrorInterceptor } from './helpers/http-error-interceptor';
 import { AppRoutingModule } from './app-routing.module';
 
 import { AppComponent } from './app.component';
+import { FileUrlPipe } from './pipes/file-url.pipe';
 import { LandingPageComponent } from './components/landing-page/landing-page.component';
 import { NavBarComponent } from './components/nav-bar/nav-bar.component';
 import { LoginComponent } from './components/authentication/login/login.component';
@@ -80,6 +81,7 @@ import { ViewPrintersDeleteComponent } from './components/view-printers-delete/v
     ViewPrintersAssignmentsComponent,
     ViewPrintersAddComponent,
     ViewPrintersDeleteComponent,
+    FileUrlPipe,
   ],
   imports: [
     BrowserModule,

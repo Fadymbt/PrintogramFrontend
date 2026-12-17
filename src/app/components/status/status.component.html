@@ -4,11 +4,7 @@
       <div class="image-cropper">
         <img
           class="profile-img"
-          src="{{
-            status.profile_picture
-              ? status.profile_picture
-              : '/assets/images/default.jpeg'
-          }}"
+          [src]="(status.profile_picture ? status.profile_picture : '/assets/images/default.jpeg') | fileUrl"
           alt="Avatar"
         />
       </div>

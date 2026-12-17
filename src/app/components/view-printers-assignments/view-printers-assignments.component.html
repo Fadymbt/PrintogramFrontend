@@ -27,7 +27,7 @@
             <div class="assignment-right">
                 <div class="user">
                     <div class="user-pic">
-                        <img src="getPrintUserPic(print)" alt="">
+                        <img [src]="getPrintUserPic(print) | fileUrl" alt="Avatar">
                     </div>
                     <div class="user-info">
                         <div class="user-name">{{ getPrintUser(print).first_name + " " + getPrintUser(print).last_name}}</div>
