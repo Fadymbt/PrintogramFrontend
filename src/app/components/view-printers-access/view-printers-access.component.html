@@ -13,7 +13,7 @@
                 <div *ngIf="compareUserToInput(user)" class="printer-hide">
                     <div class="printer-left">
                         <div class="user-pic">
-                            <img src="{{ getUserProfilePicSrc(user) }}" alt="Avatar">
+                            <img [src]="getUserProfilePicSrc(user) | fileUrl" alt="Avatar">
                         </div>
                         <div class="printer-text">
                             <div class="printer-name">{{ user.first_name + " " + user.last_name }}</div>
@@ -33,7 +33,7 @@
                 <div *ngIf="compareUserToInput(user)" class="printer-hide">
                     <div class="printer-left">
                         <div class="user-pic">
-                            <img src="{{ getUserProfilePicSrc(user) }}" alt="Avatar">
+                            <img [src]="getUserProfilePicSrc(user) | fileUrl" alt="Avatar">
                         </div>
                         <div class="printer-text">
                             <div class="printer-name">{{ user.first_name + " " + user.last_name }}</div>

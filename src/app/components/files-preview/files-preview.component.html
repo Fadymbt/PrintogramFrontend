@@ -47,7 +47,7 @@
               <div class="download-button">
                 <a
                   class="btn btn-success w-100"
-                  [href]="file.download_url"
+                  [href]="file.download_url | fileUrl"
                   onclick="return"
                 >
                   <i class="fa fa-download"></i><!-- Download-->
@@ -84,7 +84,7 @@
               <div class="download-button">
                 <a
                   class="btn btn-success w-100"
-                  [href]="file.download_url"
+                  [href]="file.download_url | fileUrl"
                   onclick="return"
                 >
                   <i class="fa fa-download"></i>
@@ -146,7 +146,7 @@
             <td class="text-end align-middle">
               <a
                 class="btn btn-success w-100"
-                [href]="file.download_url"
+                [href]="file.download_url | fileUrl"
                 onclick="return"
               >
                 <i class="fa fa-download"></i>

@@ -3,7 +3,7 @@
     <div class="headline">Delete User</div>
     <div class="user-card">
         <div class="user-pic">
-            <img src="{{ getUserProfilePicSrc() }}" alt="Avatar">
+            <img [src]="getUserProfilePicSrc() | fileUrl" alt="Avatar">
         </div>
         <div class="user-info">
             <div class="name">{{ user.first_name + " " + user.last_name }}</div> 
