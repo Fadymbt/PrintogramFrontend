@@ -9,7 +9,7 @@
             <i class="fa fa-camera"></i>
           </label>
           <div class="image-cropper">
-            <img class="profile-img" src="{{ userProfilePicSrc }}" alt="Avatar" />
+            <img class="profile-img" [src]="userProfilePicSrc | fileUrl" alt="Avatar" />
           </div>
           <input
             id="file-upload"

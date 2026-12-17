@@ -31,7 +31,7 @@
           <div class="user-picture">
             <img
               class="profile-img"
-              src="{{ getUserProfilePicSrc(user) }}"
+              [src]="getUserProfilePicSrc(user) | fileUrl"
               alt="Avatar"
             />
           </div>
@@ -58,7 +58,7 @@
         <div class="mainpage-picture">
           <img
             class="profile-img"
-            src="{{ getUserProfilePicSrc(selectedUser) }}"
+            [src]="getUserProfilePicSrc(selectedUser) | fileUrl"
             alt="Avatar"
           />
         </div>
@@ -70,7 +70,7 @@
           <div class="profile-pic">
             <img
               class="profile-img"
-              src="{{ userProfilePicSrc }}"
+              [src]="userProfilePicSrc | fileUrl"
               alt="Avatar"
             />
           </div>

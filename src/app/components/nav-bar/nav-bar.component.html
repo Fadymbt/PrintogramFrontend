@@ -146,7 +146,7 @@
           <div class="image-cropper">
             <img
               class="profile-img"
-              src="{{ userProfilePicSrc }}"
+              [src]="userProfilePicSrc | fileUrl"
               alt="Avatar"
             />
           </div>
