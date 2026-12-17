@@ -1,6 +1,7 @@
 import { Directive, HostListener, Output, EventEmitter } from '@angular/core';
 
 @Directive({
+  standalone: false,
   selector: '[dropzone]',
 })
 export class DropzoneDirective {

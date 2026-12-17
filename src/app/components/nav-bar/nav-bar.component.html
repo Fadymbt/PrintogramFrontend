@@ -3,22 +3,21 @@
     <h2 id="websiteName">PrintoGram</h2>
   </a>
   <!-- <a class="navbar-brand" href="#">
-    <img src="../../../assets/images/printer_icon_dark.ico" class="img-fluid" />
+    <img src="/assets/images/printer_icon_dark.ico" class="img-fluid" />
   </a> -->
   <button
     class="navbar-toggler navbar-toggler-right"
     type="button"
     (click)="isNavbarCollapsed = !isNavbarCollapsed"
-    data-toggle="collapse"
-    data-target="#collapsibleNavbar"
-    aria-expanded="false"
+    aria-controls="collapsibleNavbar"
+    [attr.aria-expanded]="!isNavbarCollapsed"
     aria-label="Toggle navigation"
   >
     <span class="navbar-toggler-icon"></span>
   </button>
 
   <div
-    [ngbCollapse]="isNavbarCollapsed"
+    [class.show]="!isNavbarCollapsed"
     class="collapse navbar-collapse col-md-9"
     id="collapsibleNavbar"
   >
@@ -99,7 +98,7 @@
         </a>
       </li>-->
     </ul>
-    <ul id="end-item col-md-3" class="navbar-nav ml-auto">
+    <ul id="end-item col-md-3" class="navbar-nav ms-auto">
       <!-- <li class="nav-item" *ngIf="!(LoginStatus$ | async) as LoginStatus">
         <a
           *ngIf="LoginStatus"

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   FormBuilder,
@@ -8,10 +8,13 @@ import {
 } from '@angular/forms';
 
 import {PasswordValidation} from '../../../helpers/password-validation';
-import { UserService } from 'src/app/service/user.service';
-import { AuthenticationService } from 'src/app/service/authentication-service.service';
+import { UserService } from '../../../service/user.service';
+import { AuthenticationService } from '../../../service/authentication-service.service';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
   styleUrls: ['./change-password.component.css'],
@@ -65,17 +68,16 @@ export class ChangePasswordComponent implements OnInit {
         this.f.old_password.value,
         this.f.new_password.value
       )
-      .subscribe(
-        (res) => {
-          if (res !== 'Incorrect password') {
-            this.authenticationService.logout();
-            this.router.navigate(['login']);
-          }
+      .subscribe({
+        // The backend answers 401 with a message when the old password is wrong
+        next: () => {
+          this.authenticationService.logout();
+          this.router.navigate(['login']);
         },
-        (error: any) => {
+        error: (error: any) => {
           this.error = error;
           this.loading = false;
-        }
-      );
+        },
+      });
   }
 }

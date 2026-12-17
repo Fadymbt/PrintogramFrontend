@@ -1,10 +1,13 @@
-import { Component, OnInit, Input } from '@angular/core';
-import { User } from 'src/app/models/user';
-import { PrinterService } from 'src/app/service/printer.service';
-import { UserService } from 'src/app/service/user.service';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { User } from '../../models/user';
+import { PrinterService } from '../../service/printer.service';
+import { UserService } from '../../service/user.service';
 import { ViewPrintersAddComponent } from '../view-printers-add/view-printers-add.component';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-view-printers-access',
   templateUrl: './view-printers-access.component.html',
   styleUrls: ['./view-printers-access.component.css'],
@@ -30,7 +33,7 @@ export class ViewPrintersAccessComponent implements OnInit {
   getPrinter() {
     this.printerService.getPrinter(this.selectedPrinterId).subscribe(
       (res) => {
-        this.selectedPrinter = res[0];
+        this.selectedPrinter = res;
         this.sortUsers();
       },
       (error) => {
@@ -86,7 +89,7 @@ export class ViewPrintersAccessComponent implements OnInit {
   }
 
   getUserProfilePicSrc(user: User) {
-    let defaultPic = '../../../assets/images/default.jpeg';
+    let defaultPic = '/assets/images/default.jpeg';
     if (user.profile_picture !== undefined) {
       return user.profile_picture;
     }

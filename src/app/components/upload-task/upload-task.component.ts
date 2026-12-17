@@ -1,81 +1,58 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
-import {
-  AngularFireStorage,
-  AngularFireUploadTask,
-} from '@angular/fire/storage';
-import { Observable } from 'rxjs';
-import { finalize, tap } from 'rxjs/operators';
+import { Component, Input, OnDestroy, OnInit, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { HttpEventType } from '@angular/common/http';
+import { Subscription } from 'rxjs';
 import { FileService } from '../../service/file.service';
-import { AuthenticationService } from '../../service/authentication-service.service';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-upload-task',
   templateUrl: './upload-task.component.html',
   styleUrls: ['./upload-task.component.css'],
 })
-export class UploadTaskComponent implements OnInit {
+export class UploadTaskComponent implements OnInit, OnDestroy {
   @Input() file: File;
   @Input() index: number;
   @Output() fileToRemove: EventEmitter<File> = new EventEmitter<File>();
 
-  task: AngularFireUploadTask;
-  percentage: Observable<number>;
-  snapshot: Observable<any>;
-  downloadURL: any;
+  percentage = 0;
+  bytesTransferred = 0;
+  totalBytes = 0;
+  error = '';
+  private upload?: Subscription;
 
-  constructor(
-    private storage: AngularFireStorage,
-    private authenticationService: AuthenticationService,
-    private fileService: FileService
-  ) {}
+  constructor(private fileService: FileService) {}
 
   ngOnInit(): void {
     this.uploadFile();
   }
 
+  ngOnDestroy(): void {
+    this.upload?.unsubscribe();
+  }
+
   uploadFile() {
-    const fileName = `${Date.now()}|${this.file.name}`;
-    const path = `${this.authenticationService.getUserID()}/${fileName}`;
-    const firebaseRef = this.storage.ref(path);
-
-    this.task = this.storage.upload(path, this.file);
-
-    this.percentage = this.task.percentageChanges();
-
-    this.snapshot = this.task.snapshotChanges().pipe(
-      tap(console.log),
-      // The file's download URL
-      finalize(async () => {
-        this.downloadURL = await firebaseRef.getDownloadURL().toPromise();
-
-        this.fileService
-          .saveDownloadURL(
-            this.file.name,
-            fileName,
-            await firebaseRef.getDownloadURL().toPromise()
-          )
-          .subscribe(
-            (res) => {
-              console.log(res);
-              this.fileToRemove.emit(this.file);
-            },
-            (error) => {
-              console.log(error);
-            }
-          );
-      })
-    );
+    this.totalBytes = this.file.size;
+    this.upload = this.fileService.uploadFile(this.file).subscribe({
+      next: (event) => {
+        if (event.type === HttpEventType.UploadProgress) {
+          this.bytesTransferred = event.loaded;
+          this.totalBytes = event.total ?? this.file.size;
+          this.percentage = (event.loaded / this.totalBytes) * 100;
+        } else if (event.type === HttpEventType.Response) {
+          this.fileToRemove.emit(this.file);
+        }
+      },
+      error: (error) => {
+        this.error = error;
+      },
+    });
   }
 
+  // Unsubscribing aborts the HTTP request
   cancel() {
-    this.task.cancel();
+    this.upload?.unsubscribe();
     this.fileToRemove.emit(this.file);
-  }
-
-  isActive(snapshot) {
-    return (
-      snapshot.state === 'running' &&
-      snapshot.bytesTransferred < snapshot.totalBytes
-    );
   }
 }

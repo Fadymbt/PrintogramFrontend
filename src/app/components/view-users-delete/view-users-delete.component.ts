@@ -1,8 +1,11 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { User } from 'src/app/models/user';
+import { User } from '../../models/user';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-view-users-delete',
   templateUrl: './view-users-delete.component.html',
   styleUrls: ['./view-users-delete.component.css']
@@ -18,7 +21,7 @@ export class ViewUsersDeleteComponent implements OnInit {
   }
 
   getUserProfilePicSrc() {
-    let defaultPic = "../../../assets/images/default.jpeg";
+    let defaultPic = "/assets/images/default.jpeg";
     if(this.user.profile_picture !== undefined) {
       return this.user.profile_picture;
     }

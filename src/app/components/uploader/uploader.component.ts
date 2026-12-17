@@ -1,9 +1,12 @@
-import { Component, Input, Output } from '@angular/core';
-import { AuthenticationService } from 'src/app/service/authentication-service.service';
-import { FileService } from 'src/app/service/file.service';
-import { PrinterService } from 'src/app/service/printer.service';
+import { Component, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { AuthenticationService } from '../../service/authentication-service.service';
+import { FileService } from '../../service/file.service';
+import { PrinterService } from '../../service/printer.service';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-uploader',
   templateUrl: './uploader.component.html',
   styleUrls: ['./uploader.component.css'],

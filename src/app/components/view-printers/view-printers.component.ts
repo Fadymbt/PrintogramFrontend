@@ -1,10 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { PrinterService } from 'src/app/service/printer.service';
+import { PrinterService } from '../../service/printer.service';
 import { ViewPrintersAddComponent } from '../view-printers-add/view-printers-add.component';
 import { ViewPrintersDeleteComponent } from '../view-printers-delete/view-printers-delete.component';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-view-printers',
   templateUrl: './view-printers.component.html',
   styleUrls: ['./view-printers.component.css']

@@ -1,10 +1,13 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { FileService } from 'src/app/service/file.service';
-import { StatusService } from 'src/app/service/status.service';
+import { FileService } from '../../service/file.service';
+import { StatusService } from '../../service/status.service';
 import { GcodePreviewerDialogComponent } from '../dialogs/gcode-previewer-dialog/gcode-previewer-dialog.component';
 
 @Component({
+  standalone: false,
+  // Angular 22 makes OnPush the default; this app was written for eager change detection
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-profile-status',
   templateUrl: './profile-status.component.html',
   styleUrls: ['./profile-status.component.css'],
@@ -56,7 +59,7 @@ export class ProfileStatusComponent implements OnInit {
 
   showPreviewButtonText() {
     if (this.previewModelLoading) {
-      return '<span *ngIf="previewModelLoading" class="spinner-border spinner-border-sm mr-1"></span>Loading...';
+      return '<span *ngIf="previewModelLoading" class="spinner-border spinner-border-sm me-1"></span>Loading...';
     } else {
       return '<i *ngIf="!previewModelLoading" class="fa fa-eye"></i> Preview';
     }

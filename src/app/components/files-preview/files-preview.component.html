@@ -38,7 +38,7 @@
               <div class="preview-button">
                 <button
                   [disabled]="previewModelLoading"
-                  class="btn btn-dark btn-block"
+                  class="btn btn-dark w-100"
                   (click)="previewModel(file)"
                 >
                   <div [innerHTML]="showPreviewButtonText()"></div>
@@ -46,7 +46,7 @@
               </div>
               <div class="download-button">
                 <a
-                  class="btn btn-success btn-block"
+                  class="btn btn-success w-100"
                   [href]="file.download_url"
                   onclick="return"
                 >
@@ -55,7 +55,7 @@
               </div>
               <div class="delete-button">
                 <button
-                  class="btn btn-danger btn-block"
+                  class="btn btn-danger w-100"
                   (click)="deleteFile(file)"
                 >
                   <i class="fa fa-trash"></i>
@@ -75,7 +75,7 @@
               <div class="preview-button">
                 <button
                   [disabled]="previewModelLoading"
-                  class="btn btn-dark btn-block"
+                  class="btn btn-dark w-100"
                   (click)="previewModel(file)"
                 >
                   <div [innerHTML]="showPreviewButtonText()"></div>
@@ -83,7 +83,7 @@
               </div>
               <div class="download-button">
                 <a
-                  class="btn btn-success btn-block"
+                  class="btn btn-success w-100"
                   [href]="file.download_url"
                   onclick="return"
                 >
@@ -93,7 +93,7 @@
               </div>
               <div class="delete-button">
                 <button
-                  class="btn btn-danger btn-block"
+                  class="btn btn-danger w-100"
                   (click)="deleteFile(file)"
                 >
                   <i class="fa fa-trash"></i>
@@ -134,18 +134,18 @@
               <h5>{{ file.original_name }}</h5>
               <span id="date-span"> Uploaded: {{ getDate(file.created) }}</span>
             </td>
-            <td class="text-right align-middle">
+            <td class="text-end align-middle">
               <button
                 [disabled]="previewModelLoading"
-                class="btn btn-dark btn-block"
+                class="btn btn-dark w-100"
                 (click)="previewModel(file)"
               >
                 <div [innerHTML]="showPreviewButtonText()"></div>
               </button>
             </td>
-            <td class="text-right align-middle">
+            <td class="text-end align-middle">
               <a
-                class="btn btn-success btn-block"
+                class="btn btn-success w-100"
                 [href]="file.download_url"
                 onclick="return"
               >
@@ -155,7 +155,7 @@
             </td>
             <td class="text-center align-middle">
               <button
-                class="btn btn-danger btn-block"
+                class="btn btn-danger w-100"
                 (click)="deleteFile(file)"
               >
                 <i class="fa fa-trash"></i>

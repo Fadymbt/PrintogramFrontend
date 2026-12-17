@@ -7,7 +7,7 @@
           src="{{
             status.profile_picture
               ? status.profile_picture
-              : '../../../assets/images/default.jpeg'
+              : '/assets/images/default.jpeg'
           }}"
           alt="Avatar"
         />
@@ -64,7 +64,7 @@
       <button
         *ngIf="status.status.file_id"
         [disabled]="previewModelLoading"
-        class="btn btn-dark btn-block preview-button"
+        class="btn btn-dark w-100 preview-button"
         (click)="previewModel(status.status.file_id)"
       >
         <div [innerHTML]="showPreviewButtonText()"></div>

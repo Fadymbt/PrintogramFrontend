@@ -20,14 +20,16 @@ export class ErrorInterceptor implements HttpInterceptor {
   ): Observable<HttpEvent<any>> {
     return next.handle(request).pipe(
       catchError((err) => {
-        if (err.status === 401) {
-          // auto logout if 401 response returned from api
+        // A 401 from login or change password means a wrong password, not an expired session
+        const isPasswordCheck = /\/user\/(login|changePassword)$/.test(request.url);
+        if (err.status === 401 && !isPasswordCheck) {
+          // auto logout if the session is no longer valid
           this.authenticationService.logout();
           location.reload();
         }
 
-        const error = err.error.message || err.statusText;
-        return throwError(error);
+        const error = err.error?.message || err.statusText;
+        return throwError(() => error);
       })
     );
   }
